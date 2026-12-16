@@ -27,8 +27,8 @@ GRANT SELECT ON SEQ_RENTAL TO USER2;
 GRANT SELECT ON V_RENTALS_DETAILS TO USER2;
 GRANT SELECT ON V_RENTALS_SUMMARY TO USER2;
 
--- Note: no privilege is granted on RENTALS_LOG. The trigger is
---       owned by USER1 and runs with its owner's rights.
+-- Nothing is granted on RENTALS_LOG: the trigger is owned by USER1 and runs
+-- with its owner's rights.
 
 -- data dictionary proof
 COLUMN GRANTEE   FORMAT A10

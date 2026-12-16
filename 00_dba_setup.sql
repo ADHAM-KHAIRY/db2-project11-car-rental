@@ -1,7 +1,7 @@
 -- PROJECT 11 : CAR RENTAL SYSTEM
 -- File 00 - DBA setup (part a)
--- Run as SYS / SYSTEM  (connected to the PDB, not CDB$ROOT)
---           sqlplus sys/<pwd>@localhost:1521/FREEPDB1 as sysdba
+-- Run as SYS or SYSTEM, connected to the PDB, not CDB$ROOT:
+-- sqlplus sys/<pwd>@localhost:1521/FREEPDB1 as sysdba
 -- If you must work in CDB$ROOT, prefix every user / role name
 -- with C##  (C##MANAGER_USER, C##MANAGER_ROLE, C##USER1, ...).
 
@@ -9,17 +9,14 @@ SET SERVEROUTPUT ON
 SET LINESIZE 200
 SET PAGESIZE 100
 
--- Make sure we are in the PDB and not in the root container
 SHOW CON_NAME
 
--- ---- clean-up (the 4 DROPs fail with ORA-01918 / ORA-01919
---      on a fresh database; ignore those errors)
+-- Clean-up. On a fresh database these raise ORA-01918 / ORA-01919; ignore them.
 DROP USER USER2 CASCADE;
 DROP USER USER1 CASCADE;
 DROP USER MANAGER_USER CASCADE;
 DROP ROLE MANAGER_ROLE;
 
--- 1. the custom role
 CREATE ROLE MANAGER_ROLE;
 
 GRANT CREATE SESSION      TO MANAGER_ROLE;
@@ -28,21 +25,16 @@ GRANT ALTER USER          TO MANAGER_ROLE;
 GRANT GRANT ANY PRIVILEGE TO MANAGER_ROLE;
 GRANT SELECT ON SYS.V_$SESSION TO MANAGER_ROLE;
 
--- 2. the Manager account
 CREATE USER MANAGER_USER IDENTIFIED BY Manager#123
   DEFAULT TABLESPACE USERS
   TEMPORARY TABLESPACE TEMP;
 
 ALTER USER MANAGER_USER QUOTA UNLIMITED ON USERS;
 
--- the Manager gets everything THROUGH THE ROLE (plain SQL only)
+-- The Manager gets everything through the role; it only runs plain SQL.
 GRANT MANAGER_ROLE TO MANAGER_USER;
 
--- Addition to the schema of General Rules Section 2, explained:
--- the Manager is asked to VERIFY the privileges in the data
--- dictionary, and DBA_* views are not visible to a normal user.
--- SELECT_CATALOG_ROLE is a built-in role; role privileges are
--- enough because the Manager only runs plain SQL.
+-- Added so the Manager can read the DBA_* views it must verify the grants in.
 GRANT SELECT_CATALOG_ROLE TO MANAGER_USER;
 
 -- data dictionary proof (part a)

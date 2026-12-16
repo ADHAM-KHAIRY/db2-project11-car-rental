@@ -1,6 +1,5 @@
 -- File 11 - Testing CREATE_RENTAL (part e)
--- Run as USER1   (USER2 may run it too: it has EXECUTE,
---                    then call USER1.CREATE_RENTAL(...) )
+-- Run as USER1. USER2 can run it too through USER1.CREATE_RENTAL(...).
 -- One successful call and one failing call PER RULE.
 -- The procedure never commits; each block below commits or
 -- rolls back itself.

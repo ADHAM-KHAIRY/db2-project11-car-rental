@@ -1,6 +1,6 @@
 -- File 18 - Trigger log contents (part k)
--- Run as USER1   (the owner of RENTALS_LOG)
---           CONNECT USER1/User1#123@localhost:1521/FREEPDB1
+-- Run as USER1, the owner of RENTALS_LOG
+-- CONNECT USER1/User1#123@localhost:1521/FREEPDB1
 
 SET LINESIZE 200
 SET PAGESIZE 100

@@ -1,5 +1,4 @@
--- File 16 - Deadlock demonstration (part j)
---           RENTALS (transaction table) vs CARS (reference table)
+-- File 16 - Deadlock demonstration (part j): RENTALS against CARS
 -- Two SQL*Plus windows. Run the steps strictly in this order.
 --   Session A : USER1
 --   Session B : USER2   (password User2#456 after file 09)

@@ -1,11 +1,8 @@
 -- File 08 - USER2 loads the transaction table (part a)
 -- Run as USER2
---           CONNECT USER2/User2#123@localhost:1521/FREEPDB1
--- 6 valid rows. Every row satisfies ReturnDate > RentalDate,
--- Cost = CEIL(ReturnDate - RentalDate) * DailyRate and points to
--- existing CARS / CUSTOMERS rows.
--- Direct INSERTs do NOT have to keep any counter in step; only
--- the stored procedure computes Cost by itself.
+-- CONNECT USER2/User2#123@localhost:1521/FREEPDB1
+-- Six rows. Cost on each line is CEIL(ReturnDate - RentalDate) * DailyRate,
+-- worked out in the comment above the row.
 
 SET LINESIZE 200
 SET PAGESIZE 100

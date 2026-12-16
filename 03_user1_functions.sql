@@ -39,8 +39,7 @@ BEGIN
 END FN_TOTAL_CUSTOMER_COST;
 /
 
--- d.3  Most rented Car : returns its Model
---          ties are broken by the smallest CarID
+-- d.3  Most rented car, returning its Model; ties broken by the smallest CarID
 CREATE OR REPLACE FUNCTION FN_MOST_RENTED_CAR
 RETURN VARCHAR2
 IS

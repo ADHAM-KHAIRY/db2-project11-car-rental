@@ -1,12 +1,11 @@
 -- File 01 - Manager creates USER1 and USER2 (part a)
 -- Run as MANAGER_USER
---           CONNECT MANAGER_USER/Manager#123@localhost:1521/FREEPDB1
+-- CONNECT MANAGER_USER/Manager#123@localhost:1521/FREEPDB1
 
 SET SERVEROUTPUT ON
 SET LINESIZE 200
 SET PAGESIZE 100
 
--- 1. the two project accounts
 CREATE USER USER1 IDENTIFIED BY User1#123
   DEFAULT TABLESPACE USERS
   TEMPORARY TABLESPACE TEMP;
@@ -15,9 +14,8 @@ CREATE USER USER2 IDENTIFIED BY User2#123
   DEFAULT TABLESPACE USERS
   TEMPORARY TABLESPACE TEMP;
 
--- 2. direct system privileges for USER1 (object owner)
--- Direct grants, not through a role: PL/SQL objects (functions,
--- procedure, trigger, views) need direct privileges.
+-- Direct grants, not through a role: functions, procedures, triggers and views
+-- are compiled against direct privileges only.
 GRANT CREATE SESSION TO USER1 WITH ADMIN OPTION;
 GRANT CREATE TABLE     TO USER1;
 GRANT CREATE SEQUENCE  TO USER1;
@@ -25,7 +23,7 @@ GRANT CREATE VIEW      TO USER1;
 GRANT CREATE PROCEDURE TO USER1;
 GRANT CREATE TRIGGER   TO USER1;
 
--- 3. quota so USER1 can actually store segments
+-- Without a quota USER1 cannot store a single segment.
 ALTER USER USER1 QUOTA UNLIMITED ON USERS;
 
 -- USER2 only types DML, it owns nothing -> no quota needed.

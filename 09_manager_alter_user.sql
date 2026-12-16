@@ -1,11 +1,10 @@
 -- File 09 - ALTER USER and session info (part c)
--- Run as MANAGER_USER   (same session for both steps)
---           CONNECT MANAGER_USER/Manager#123@localhost:1521/FREEPDB1
+-- Run as MANAGER_USER, both steps in the same session
+-- CONNECT MANAGER_USER/Manager#123@localhost:1521/FREEPDB1
 
 SET LINESIZE 200
 SET PAGESIZE 100
 
--- 1. the Manager modifies USER2
 -- (a) change the password
 ALTER USER USER2 IDENTIFIED BY User2#456;
 
@@ -29,7 +28,6 @@ SELECT USERNAME, TABLESPACE_NAME, MAX_BYTES
 FROM   DBA_TS_QUOTAS
 WHERE  USERNAME = 'USER2';
 
--- 2. current session: username, SID, SERIAL#
 PROMPT Current session (V$SESSION filtered by SYS_CONTEXT)
 COLUMN USERNAME FORMAT A14
 COLUMN PROGRAM  FORMAT A24
