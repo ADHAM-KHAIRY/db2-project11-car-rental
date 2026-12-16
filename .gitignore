@@ -1,3 +1,6 @@
 # SQL*Plus / SQL Developer local output
 *.log
 run_output.txt
+
+# run_all.sh transcripts
+run_output/
