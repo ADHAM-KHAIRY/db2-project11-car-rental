@@ -49,27 +49,27 @@ SELECT on SYS.V_$SESSION.
 
 ## Run order
 
-| # | File | Run as | Part |
-|---|---|---|---|
-| 00 | 00_dba_setup.sql | SYS | a |
-| 01 | 01_manager_setup.sql | MANAGER_USER | a |
-| 02 | 02_user1_objects.sql | USER1 | b |
-| 03 | 03_user1_functions.sql | USER1 | d |
-| 04 | 04_user1_procedure.sql | USER1 | e |
-| 05 | 05_user1_views.sql | USER1 | h |
-| 06 | 06_user1_trigger.sql | USER1 | k |
-| 07 | 07_user1_grants.sql | USER1 | a |
-| 08 | 08_user2_inserts.sql | USER2 | a |
-| 09 | 09_manager_alter_user.sql | MANAGER_USER | c |
-| 10 | 10_test_functions.sql | USER1 | d |
-| 11 | 11_test_procedure.sql | USER1 | e |
-| 12 | 12_report_block.sql | USER1 | f |
-| 13 | 13_extra_query.sql | USER1 | g |
-| 14 | 14_views_output.sql | USER1 | h |
-| 15 | 15_blocking_demo.sql | 3 sessions | i |
-| 16 | 16_deadlock_demo.sql | 2 sessions | j |
-| 17 | 17_trigger_demo_user2.sql | USER2 | k |
-| 18 | 18_trigger_log_user1.sql | USER1 | k |
+| File | Run as | Part |
+|---|---|---|
+| 00_dba_setup.sql | SYS | a |
+| 01_manager_setup.sql | MANAGER_USER | a |
+| 02_user1_objects.sql | USER1 | b |
+| 03_user1_functions.sql | USER1 | d |
+| 04_user1_procedure.sql | USER1 | e |
+| 05_user1_views.sql | USER1 | h |
+| 06_user1_trigger.sql | USER1 | k |
+| 07_user1_grants.sql | USER1 | a |
+| 08_user2_inserts.sql | USER2 | a |
+| 09_manager_alter_user.sql | MANAGER_USER | c |
+| 10_test_functions.sql | USER1 | d |
+| 11_test_procedure.sql | USER1 | e |
+| 12_report_block.sql | USER1 | f |
+| 13_extra_query.sql | USER1 | g |
+| 14_views_output.sql | USER1 | h |
+| 15_blocking_demo.sql | 3 sessions | i |
+| 16_deadlock_demo.sql | 2 sessions | j |
+| 17_trigger_demo_user2.sql | USER2 | k |
+| 18_trigger_log_user1.sql | USER1 | k |
 
 Files 00 and 02 begin with DROP statements so they can be re-run. On a fresh database
 those drops raise ORA-01918, ORA-00942 or ORA-02289; ignore them.
@@ -99,7 +99,7 @@ Rules:
 
 ## Additions to the given schema
 
-Nothing was removed or renamed. Five things were added:
+Nothing was removed or renamed. What was added:
 
 1. RENTALS_LOG and SEQ_RENTALS_LOG, required by part (k).
 2. Sequences for the three primary keys, required by General Rules section 3.
@@ -195,19 +195,3 @@ sessions; after both roll back, neither row has changed.
 
 LogID values in RENTALS_LOG can show gaps. A sequence is never rolled back, so the
 deadlock demo consumes two numbers. That is normal, not a fault in the trigger.
-
-## Grading map
-
-| Criterion | Files |
-|---|---|
-| A - users, roles, privileges | 00, 01, 02, 07, 08 |
-| B - tables, constraints, data | 02 |
-| C - ALTER USER and session info | 09 |
-| D - functions | 03, 10 |
-| E - stored procedure | 04, 11 |
-| F - report block | 12 |
-| G - additional query | 13 |
-| H - views | 05, 14 |
-| I - blocking | 15 |
-| J - deadlock | 16 |
-| K - trigger and log | 06, 17, 18 |
