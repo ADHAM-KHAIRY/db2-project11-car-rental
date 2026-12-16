@@ -1,0 +1,3 @@
+# SQL*Plus / SQL Developer local output
+*.log
+run_output.txt
