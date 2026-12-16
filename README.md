@@ -34,6 +34,12 @@ XE, replace that with `XEPDB1`:  `sed -i 's/FREEPDB1/XEPDB1/g' *.sql README.md`
 
 ---
 
+## Team
+
+Work split by cover-sheet criteria is in [TASKS.md](TASKS.md).
+
+---
+
 ## Accounts
 
 | Account | Password | Role |
