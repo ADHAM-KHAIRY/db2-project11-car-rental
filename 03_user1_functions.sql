@@ -1,15 +1,12 @@
--- ============================================================
--- FILE 03 : THE 3 FUNCTIONS            (part d)
--- RUN AS  : USER1
--- ------------------------------------------------------------
+-- File 03 - The three functions (part d)
+-- Run as USER1
 -- Rules applied: averages / totals return NUMBER and return 0
 -- when no row matches (NVL); CANCELLED rentals are ignored.
--- ============================================================
 
 SET SERVEROUTPUT ON
 SET LINESIZE 200
 
--- ---- d.1  Average Rental Cost for a given Car Category -----
+-- d.1  Average Rental Cost for a given Car Category
 CREATE OR REPLACE FUNCTION FN_AVG_RENTAL_COST (p_category IN VARCHAR2)
 RETURN NUMBER
 IS
@@ -26,7 +23,7 @@ BEGIN
 END FN_AVG_RENTAL_COST;
 /
 
--- ---- d.2  Total rental cost for a given Customer -----------
+-- d.2  Total rental cost for a given Customer
 CREATE OR REPLACE FUNCTION FN_TOTAL_CUSTOMER_COST (p_customer_id IN NUMBER)
 RETURN NUMBER
 IS
@@ -42,7 +39,7 @@ BEGIN
 END FN_TOTAL_CUSTOMER_COST;
 /
 
--- ---- d.3  Most rented Car : returns its Model --------------
+-- d.3  Most rented Car : returns its Model
 --          ties are broken by the smallest CarID
 CREATE OR REPLACE FUNCTION FN_MOST_RENTED_CAR
 RETURN VARCHAR2
@@ -68,7 +65,7 @@ END FN_MOST_RENTED_CAR;
 
 SHOW ERRORS
 
-PROMPT === Compiled objects ===
+PROMPT Compiled objects
 COLUMN OBJECT_NAME FORMAT A28
 SELECT OBJECT_NAME, OBJECT_TYPE, STATUS
 FROM   USER_OBJECTS

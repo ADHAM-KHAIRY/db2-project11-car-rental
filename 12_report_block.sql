@@ -1,12 +1,9 @@
--- ============================================================
--- FILE 12 : REPORT / PROCESSING BLOCK           (part f)
--- RUN AS  : USER1
--- ------------------------------------------------------------
--- Cursor FOR LOOP over ONE joined query, DBMS_OUTPUT.PUT_LINE
+-- File 12 - Report block (part f)
+-- Run as USER1
+-- Cursor FOR LOOP over one joined query, DBMS_OUTPUT.PUT_LINE
 -- for every record, IF / ELSIF / ELSE for the status label:
 --   ACTIVE -> 'On rent', RETURNED -> 'Returned',
 --   CANCELLED -> 'Cancelled'
--- ============================================================
 
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET LINESIZE 200

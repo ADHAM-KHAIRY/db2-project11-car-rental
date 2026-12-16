@@ -1,19 +1,16 @@
--- ============================================================
--- FILE 04 : STORED PROCEDURE CREATE_RENTAL      (part e)
--- RUN AS  : USER1
--- ------------------------------------------------------------
+-- File 04 - Stored procedure CREATE_RENTAL (part e)
+-- Run as USER1
 -- Rules:
 --   -20003  p_return_date <= p_rental_date
---   -20001  a NON-CANCELLED rental of the same car overlaps
+--   -20001  a non-cancelled rental of the same car overlaps
 --           the requested dates
 --   -20002  car or customer does not exist (extra validation,
 --           added so that every condition is checked)
 --   success -> INSERT with Status 'ACTIVE' and
 --              Cost = CEIL(ReturnDate - RentalDate) * DailyRate
---   The procedure does NOT commit; the calling block does.
+--   The procedure does not commit; the calling block does.
 --   Overlap rule: existing.RentalDate < new.ReturnDate
 --             AND existing.ReturnDate > new.RentalDate
--- ============================================================
 
 SET SERVEROUTPUT ON
 SET LINESIZE 200
@@ -32,13 +29,13 @@ IS
   v_cust      NUMBER;
   v_rental_id RENTALS.RentalID%TYPE;
 BEGIN
-  -- 1) date order ------------------------------------------------
+  -- 1) date order
   IF p_return_date <= p_rental_date THEN
     RAISE_APPLICATION_ERROR(-20003,
       'Return date must be later than the rental date.');
   END IF;
 
-  -- 2) the car must exist (we also need its DailyRate) -----------
+  -- 2) the car must exist (we also need its DailyRate)
   BEGIN
     SELECT DailyRate INTO v_rate
     FROM   CARS
@@ -49,7 +46,7 @@ BEGIN
         'Car ' || p_car_id || ' does not exist.');
   END;
 
-  -- 3) the customer must exist -----------------------------------
+  -- 3) the customer must exist
   SELECT COUNT(*) INTO v_cust
   FROM   CUSTOMERS
   WHERE  CustomerID = p_customer_id;
@@ -59,7 +56,7 @@ BEGIN
       'Customer ' || p_customer_id || ' does not exist.');
   END IF;
 
-  -- 4) the car must be free for the whole period -----------------
+  -- 4) the car must be free for the whole period
   --    CANCELLED rentals never block a car.
   SELECT COUNT(*) INTO v_overlap
   FROM   RENTALS
@@ -73,7 +70,7 @@ BEGIN
       'Car ' || p_car_id || ' is already rented during the requested period.');
   END IF;
 
-  -- 5) everything is valid -> insert -----------------------------
+  -- 5) everything is valid -> insert
   v_days := CEIL(p_return_date - p_rental_date);   -- partial day = one day
   v_cost := v_days * v_rate;
   v_rental_id := SEQ_RENTAL.NEXTVAL;

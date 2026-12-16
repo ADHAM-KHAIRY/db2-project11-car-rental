@@ -1,8 +1,5 @@
--- ============================================================
--- FILE 14 : OUTPUT OF THE 2 VIEWS               (part h)
--- RUN AS  : USER1
--- ============================================================
-
+-- File 14 - Output of the two views (part h)
+-- Run as USER1
 SET LINESIZE 200
 SET PAGESIZE 100
 
@@ -14,8 +11,8 @@ COLUMN RENTAL_DAYS   FORMAT 9999
 COLUMN COST          FORMAT 99999990.99
 COLUMN TOTAL_COST    FORMAT 99999990.99
 
-PROMPT === SELECT * FROM V_RENTALS_DETAILS ===
+PROMPT SELECT * FROM V_RENTALS_DETAILS
 SELECT * FROM V_RENTALS_DETAILS ORDER BY RentalID;
 
-PROMPT === SELECT * FROM V_RENTALS_SUMMARY ===
+PROMPT SELECT * FROM V_RENTALS_SUMMARY
 SELECT * FROM V_RENTALS_SUMMARY ORDER BY Car_Category;

@@ -1,12 +1,9 @@
--- ============================================================
--- FILE 13 : ADDITIONAL SQL QUERY                (part g)
--- RUN AS  : USER1
--- ------------------------------------------------------------
+-- File 13 - Additional SQL query (part g)
+-- Run as USER1
 -- Car categories with: number of rentals, total days rented and
--- total revenue. It joins CARS and RENTALS and is NOT a copy of
+-- total revenue. It joins CARS and RENTALS and is not a copy of
 -- V_RENTALS_DETAILS (that view is row-per-rental, this is an
 -- aggregate per category with the days column and the ranking).
--- ============================================================
 
 SET LINESIZE 200
 SET PAGESIZE 100

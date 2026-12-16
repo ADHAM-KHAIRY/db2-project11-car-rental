@@ -1,24 +1,21 @@
--- ============================================================
--- FILE 02 : USER1 CREATES THE SCHEMA + REFERENCE DATA  (part b)
--- RUN AS  : USER1
+-- File 02 - Schema and reference data (part b)
+-- Run as USER1
 --           CONNECT USER1/User1#123@localhost:1521/FREEPDB1
--- ============================================================
 -- Design notes implemented here:
 --   * ReturnDate NOT NULL, CHECK (ReturnDate > RentalDate)
 --   * Cost = rental days * DailyRate, days = CEIL(ReturnDate - RentalDate)
 --   * Status IN ('ACTIVE','RETURNED','CANCELLED')
 --   * money columns NUMBER(10,2), Phone VARCHAR2, *Date columns DATE
--- ============================================================
 
 SET SERVEROUTPUT ON
 SET LINESIZE 200
 SET PAGESIZE 100
 
--- ---- 0. USER1 passes CREATE SESSION on to USER2 ------------
+-- 0. USER1 passes CREATE SESSION on to USER2
 --      (possible only because it was granted WITH ADMIN OPTION)
 GRANT CREATE SESSION TO USER2;
 
--- ---- 1. clean-up (ignore errors on a fresh schema) ---------
+-- 1. clean-up (ignore errors on a fresh schema)
 DROP TRIGGER TRG_RENTALS_LOG;
 DROP VIEW V_RENTALS_DETAILS;
 DROP VIEW V_RENTALS_SUMMARY;
@@ -35,7 +32,7 @@ DROP SEQUENCE SEQ_CUSTOMER;
 DROP SEQUENCE SEQ_RENTAL;
 DROP SEQUENCE SEQ_RENTALS_LOG;
 
--- ---- 2. reference table : CARS -----------------------------
+-- 2. reference table : CARS
 CREATE TABLE CARS (
   CarID     NUMBER(6)      CONSTRAINT PK_CARS PRIMARY KEY,
   Model     VARCHAR2(50)   CONSTRAINT NN_CARS_MODEL    NOT NULL,
@@ -44,7 +41,7 @@ CREATE TABLE CARS (
   CONSTRAINT CK_CARS_RATE CHECK (DailyRate > 0)
 );
 
--- ---- 3. reference table : CUSTOMERS ------------------------
+-- 3. reference table : CUSTOMERS
 CREATE TABLE CUSTOMERS (
   CustomerID NUMBER(6)     CONSTRAINT PK_CUSTOMERS PRIMARY KEY,
   Name       VARCHAR2(60)  CONSTRAINT NN_CUST_NAME  NOT NULL,
@@ -52,7 +49,7 @@ CREATE TABLE CUSTOMERS (
   CONSTRAINT UQ_CUST_PHONE UNIQUE (Phone)
 );
 
--- ---- 4. transaction table : RENTALS ------------------------
+-- 4. transaction table : RENTALS
 CREATE TABLE RENTALS (
   RentalID   NUMBER(8)     CONSTRAINT PK_RENTALS PRIMARY KEY,
   CarID      NUMBER(6)     CONSTRAINT NN_RENT_CAR  NOT NULL,
@@ -68,7 +65,7 @@ CREATE TABLE RENTALS (
   CONSTRAINT CK_RENT_STATUS CHECK (Status IN ('ACTIVE','RETURNED','CANCELLED'))
 );
 
--- ---- 5. log table (part k) ---------------------------------
+-- 5. log table (part k)
 CREATE TABLE RENTALS_LOG (
   LogID      NUMBER(10)   CONSTRAINT PK_RENTALS_LOG PRIMARY KEY,
   RentalID   NUMBER(8)    CONSTRAINT NN_LOG_RENTAL NOT NULL,
@@ -77,13 +74,13 @@ CREATE TABLE RENTALS_LOG (
   CONSTRAINT CK_LOG_ACTION CHECK (ActionType IN ('INSERT','UPDATE'))
 );
 
--- ---- 6. sequences ------------------------------------------
+-- 6. sequences
 CREATE SEQUENCE SEQ_CAR         START WITH 1 INCREMENT BY 1 NOCACHE;
 CREATE SEQUENCE SEQ_CUSTOMER    START WITH 1 INCREMENT BY 1 NOCACHE;
 CREATE SEQUENCE SEQ_RENTAL      START WITH 1 INCREMENT BY 1 NOCACHE;
 CREATE SEQUENCE SEQ_RENTALS_LOG START WITH 1 INCREMENT BY 1 NOCACHE;
 
--- ---- 7. reference data : CARS (6 rows, 4 categories) -------
+-- 7. reference data : CARS (6 rows, 4 categories)
 INSERT INTO CARS VALUES (SEQ_CAR.NEXTVAL, 'Toyota Corolla',  'ECONOMY',  300.00);
 INSERT INTO CARS VALUES (SEQ_CAR.NEXTVAL, 'Hyundai Elantra', 'SEDAN',    400.00);
 INSERT INTO CARS VALUES (SEQ_CAR.NEXTVAL, 'Kia Sportage',    'SUV',      600.00);
@@ -91,7 +88,7 @@ INSERT INTO CARS VALUES (SEQ_CAR.NEXTVAL, 'Jeep Wrangler',   'SUV',      850.00)
 INSERT INTO CARS VALUES (SEQ_CAR.NEXTVAL, 'Mercedes C200',   'LUXURY',  1500.00);
 INSERT INTO CARS VALUES (SEQ_CAR.NEXTVAL, 'Nissan Sunny',    'ECONOMY',  250.00);
 
--- ---- 8. reference data : CUSTOMERS (6 rows) ----------------
+-- 8. reference data : CUSTOMERS (6 rows)
 INSERT INTO CUSTOMERS VALUES (SEQ_CUSTOMER.NEXTVAL, 'Ahmed Hassan',  '01001110001');
 INSERT INTO CUSTOMERS VALUES (SEQ_CUSTOMER.NEXTVAL, 'Mona Saleh',    '01001110002');
 INSERT INTO CUSTOMERS VALUES (SEQ_CUSTOMER.NEXTVAL, 'Karim Fouad',   '01001110003');
@@ -101,13 +98,13 @@ INSERT INTO CUSTOMERS VALUES (SEQ_CUSTOMER.NEXTVAL, 'Nourhan Tarek', '0100111000
 
 COMMIT;
 
--- ---- 9. check ----------------------------------------------
+-- 9. check
 COLUMN MODEL FORMAT A18
 COLUMN NAME  FORMAT A18
 SELECT * FROM CARS      ORDER BY CarID;
 SELECT * FROM CUSTOMERS ORDER BY CustomerID;
 
-PROMPT === Constraints created on the project tables ===
+PROMPT Constraints created on the project tables
 COLUMN TABLE_NAME      FORMAT A12
 COLUMN CONSTRAINT_NAME FORMAT A20
 COLUMN SEARCH_CONDITION FORMAT A45

@@ -1,14 +1,11 @@
--- ============================================================
--- FILE 08 : USER2 LOADS THE TRANSACTION TABLE  (part a, step 5)
--- RUN AS  : USER2
+-- File 08 - USER2 loads the transaction table (part a)
+-- Run as USER2
 --           CONNECT USER2/User2#123@localhost:1521/FREEPDB1
--- ------------------------------------------------------------
 -- 6 valid rows. Every row satisfies ReturnDate > RentalDate,
 -- Cost = CEIL(ReturnDate - RentalDate) * DailyRate and points to
 -- existing CARS / CUSTOMERS rows.
 -- Direct INSERTs do NOT have to keep any counter in step; only
 -- the stored procedure computes Cost by itself.
--- ============================================================
 
 SET LINESIZE 200
 SET PAGESIZE 100
@@ -44,23 +41,23 @@ SELECT RentalID, CarID, CustomerID, RentalDate, ReturnDate, Cost, Status
 FROM   USER1.RENTALS
 ORDER  BY RentalID;
 
--- ---- privileges USER2 received -----------------------------
+-- privileges USER2 received
 COLUMN OWNER FORMAT A10
 COLUMN TABLE_NAME FORMAT A20
 COLUMN PRIVILEGE FORMAT A12
 COLUMN GRANTOR FORMAT A10
 
-PROMPT === USER_TAB_PRIVS_RECD (what USER2 received) ===
+PROMPT USER_TAB_PRIVS_RECD (what USER2 received)
 SELECT OWNER, TABLE_NAME, GRANTOR, PRIVILEGE, GRANTABLE
 FROM   USER_TAB_PRIVS_RECD
 ORDER  BY TABLE_NAME, PRIVILEGE;
 
-PROMPT === GRANT OPTION demo: USER2 passes SELECT on CARS on ===
+PROMPT GRANT OPTION demo: USER2 passes SELECT on CARS on
 -- works only because SELECT on CARS was granted WITH GRANT OPTION
 GRANT SELECT ON USER1.CARS TO MANAGER_USER;
 
-PROMPT === The re-granted privilege (grants whose GRANTOR is USER2) ===
--- NOTE: ALL_TAB_PRIVS names the owner column TABLE_SCHEMA (DBA_TAB_PRIVS uses OWNER)
+PROMPT The re-granted privilege (grants whose GRANTOR is USER2)
+-- Note: ALL_TAB_PRIVS names the owner column TABLE_SCHEMA (DBA_TAB_PRIVS uses OWNER)
 COLUMN GRANTEE      FORMAT A14
 COLUMN TABLE_SCHEMA FORMAT A12
 COLUMN TABLE_NAME   FORMAT A14

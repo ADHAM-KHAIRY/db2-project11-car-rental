@@ -1,12 +1,9 @@
--- ============================================================
--- FILE 05 : THE 2 VIEWS                         (part h)
--- RUN AS  : USER1
--- ============================================================
-
+-- File 05 - The two views (part h)
+-- Run as USER1
 SET LINESIZE 200
 SET PAGESIZE 100
 
--- ---- h.1  V_RENTALS_DETAILS --------------------------------
+-- h.1  V_RENTALS_DETAILS
 -- Rentals with Customer Name, Car Model, Category and number of days
 CREATE OR REPLACE VIEW V_RENTALS_DETAILS AS
 SELECT r.RentalID,
@@ -22,7 +19,7 @@ FROM   RENTALS   r
        JOIN CARS      ca ON ca.CarID      = r.CarID
        JOIN CUSTOMERS cu ON cu.CustomerID = r.CustomerID;
 
--- ---- h.2  V_RENTALS_SUMMARY --------------------------------
+-- h.2  V_RENTALS_SUMMARY
 -- number of rentals and total Cost per Car Category
 CREATE OR REPLACE VIEW V_RENTALS_SUMMARY AS
 SELECT ca.Category          AS Car_Category,

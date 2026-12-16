@@ -1,12 +1,9 @@
--- ============================================================
--- FILE 06 : TRIGGER ON RENTALS -> RENTALS_LOG   (part k)
--- RUN AS  : USER1
--- ------------------------------------------------------------
+-- File 06 - Trigger on RENTALS (part k)
+-- Run as USER1
 -- AFTER INSERT OR UPDATE ... FOR EACH ROW, with the INSERTING /
 -- UPDATING predicates. The trigger runs with its owner's rights,
 -- so USER2 needs no privilege at all on RENTALS_LOG.
 -- Created BEFORE the demonstrations (file 17).
--- ============================================================
 
 SET SERVEROUTPUT ON
 

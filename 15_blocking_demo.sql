@@ -1,19 +1,15 @@
--- ============================================================
--- FILE 15 : BLOCKING DEMONSTRATION              (part i)
--- ------------------------------------------------------------
--- THREE SQL*Plus windows are needed. Run the steps in order,
+-- File 15 - Blocking demonstration (part i)
+-- Three SQL*Plus windows are needed. Run the steps in order,
 -- one block per window. Do NOT paste the whole file at once.
 --   Session A : USER1  (the blocker)
 --   Session B : USER2  (the waiter)
 --   Session C : MANAGER_USER or SYS (the observer)
 -- Password of USER2 is User2#456 after file 09.
--- ============================================================
 
-
--- ############ SESSION A  (USER1) ############################
+-- SESSION A  (USER1)
 -- CONNECT USER1/User1#123@localhost:1521/FREEPDB1
 
--- Step 1: lock one row of the transaction table, NO COMMIT
+-- Step 1: lock one row of the transaction table, no commit
 UPDATE RENTALS
 SET    Cost = Cost + 100
 WHERE  RentalID = 3;
@@ -23,20 +19,18 @@ WHERE  SID = SYS_CONTEXT('USERENV','SID');
 -- ^ USER1 needs SELECT on V_$SESSION for this line; if it is not
 --   granted, just read the SID of session A from session C below.
 
--- !!! DO NOT COMMIT YET !!!
+-- Do not commit yet.
 
-
--- ############ SESSION B  (USER2) ############################
+-- SESSION B  (USER2)
 -- CONNECT USER2/User2#456@localhost:1521/FREEPDB1
 
--- Step 2: the SAME row -> this statement hangs (it waits)
+-- Step 2: the same row -> this statement hangs (it waits)
 UPDATE USER1.RENTALS
 SET    Cost = Cost + 50
 WHERE  RentalID = 3;
 -- the prompt does not come back: session B is BLOCKED
 
-
--- ############ SESSION C  (MANAGER_USER / SYS) ###############
+-- SESSION C  (MANAGER_USER / SYS)
 -- CONNECT MANAGER_USER/Manager#123@localhost:1521/FREEPDB1
 
 -- Step 3: identify the blocker and the waiter
@@ -71,14 +65,12 @@ FROM   V$SESSION w
        JOIN V$SESSION b ON b.SID = w.BLOCKING_SESSION
 WHERE  w.BLOCKING_SESSION IS NOT NULL;
 
-
--- ############ SESSION A  (USER1) ############################
+-- SESSION A  (USER1)
 -- Step 4: release the lock
 COMMIT;
 -- -> session B's UPDATE finishes immediately ("1 row updated")
 
-
--- ############ SESSION B  (USER2) ############################
+-- SESSION B  (USER2)
 -- Step 5: tidy up
 COMMIT;
 
