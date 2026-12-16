@@ -6,6 +6,7 @@ and CUSTOMERS, log table RENTALS_LOG.
 Oracle 12c or later. Connect to a PDB, not CDB$ROOT. In the root container, prefix every
 user and role name with C##.
 
+File by file explanation: [FILES.md](FILES.md)
 Task split: [TASKS.md](TASKS.md)
 
 ## Setup
