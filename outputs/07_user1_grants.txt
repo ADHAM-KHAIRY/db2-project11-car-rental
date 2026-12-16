@@ -1,0 +1,68 @@
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+Privileges USER1 has GRANTED (USER_TAB_PRIVS_MADE)
+
+GRANTEE    TABLE_NAME		PRIVILEGE    GRA
+---------- -------------------- ------------ ---
+USER2	   CARS 		SELECT	     YES
+USER2	   CARS 		UPDATE	     NO
+USER2	   CREATE_RENTAL	EXECUTE      NO
+USER2	   CUSTOMERS		SELECT	     NO
+USER2	   RENTALS		INSERT	     NO
+USER2	   RENTALS		SELECT	     NO
+USER2	   RENTALS		UPDATE	     NO
+USER2	   SEQ_RENTAL		SELECT	     NO
+PUBLIC	   USER1		INHERIT PRIV NO
+				ILEGES
+
+USER2	   V_RENTALS_DETAILS	SELECT	     NO
+USER2	   V_RENTALS_SUMMARY	SELECT	     NO
+
+11 rows selected.
+
+System privileges of USER1 (USER_SYS_PRIVS)
+
+PRIVILEGE    ADM
+------------ ---
+CREATE PROCE NO
+DURE
+
+CREATE SEQUE NO
+NCE
+
+CREATE SESSI YES
+ON
+
+CREATE TABLE NO
+CREATE TRIGG NO
+ER
+
+CREATE VIEW  NO
+
+6 rows selected.
+

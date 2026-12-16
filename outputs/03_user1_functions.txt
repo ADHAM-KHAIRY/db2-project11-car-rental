@@ -1,0 +1,18 @@
+
+Function created.
+
+
+Function created.
+
+
+Function created.
+
+No errors.
+Compiled objects
+
+OBJECT_NAME		     OBJECT_TYPE	     STATUS
+---------------------------- ----------------------- -------
+FN_AVG_RENTAL_COST	     FUNCTION		     VALID
+FN_MOST_RENTED_CAR	     FUNCTION		     VALID
+FN_TOTAL_CUSTOMER_COST	     FUNCTION		     VALID
+

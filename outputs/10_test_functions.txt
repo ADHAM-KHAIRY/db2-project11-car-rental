@@ -1,0 +1,30 @@
+FN_AVG_RENTAL_COST
+
+   AVG_SUV AVG_ECONOMY AVG_LUXURY AVG_UNKNOWN
+---------- ----------- ---------- -----------
+      3625	   900		0	    0
+
+FN_TOTAL_CUSTOMER_COST
+
+    CUST_1     CUST_3	  CUST_4    CUST_99
+---------- ---------- ---------- ----------
+      1200	 3000	       0	  0
+
+
+CUSTOMERID NAME 	      TOTAL_SPENT
+---------- ------------------ -----------
+	 1 Ahmed Hassan 	     1200
+	 2 Mona Saleh		     1200
+	 3 Karim Fouad		     3000
+	 4 Sara Adel			0
+	 5 Omar Khaled		     4250
+	 6 Nourhan Tarek	      600
+
+6 rows selected.
+
+FN_MOST_RENTED_CAR
+
+MOST_RENTED_MODEL
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Toyota Corolla
+

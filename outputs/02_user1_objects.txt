@@ -1,0 +1,123 @@
+
+Grant succeeded.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+Sequence created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+     CARID MODEL	      CATEGORY		    DAILYRATE
+---------- ------------------ -------------------- ----------
+	 1 Toyota Corolla     ECONOMY			  300
+	 2 Hyundai Elantra    SEDAN			  400
+	 3 Kia Sportage       SUV			  600
+	 4 Jeep Wrangler      SUV			  850
+	 5 Mercedes C200      LUXURY			 1500
+	 6 Nissan Sunny       ECONOMY			  250
+
+6 rows selected.
+
+
+CUSTOMERID NAME 	      PHONE
+---------- ------------------ --------------------
+	 1 Ahmed Hassan       01001110001
+	 2 Mona Saleh	      01001110002
+	 3 Karim Fouad	      01001110003
+	 4 Sara Adel	      01001110004
+	 5 Omar Khaled	      01001110005
+	 6 Nourhan Tarek      01001110006
+
+6 rows selected.
+
+Constraints created on the project tables
+
+TABLE_NAME   CONSTRAINT_NAME	  C SEARCH_CONDITION
+------------ -------------------- - ---------------------------------------------
+CARS	     NN_CARS_RATE	  C "DAILYRATE" IS NOT NULL
+CARS	     NN_CARS_CATEGORY	  C "CATEGORY" IS NOT NULL
+CARS	     CK_CARS_RATE	  C DailyRate > 0
+CARS	     NN_CARS_MODEL	  C "MODEL" IS NOT NULL
+CARS	     PK_CARS		  P
+CUSTOMERS    NN_CUST_NAME	  C "NAME" IS NOT NULL
+CUSTOMERS    NN_CUST_PHONE	  C "PHONE" IS NOT NULL
+CUSTOMERS    PK_CUSTOMERS	  P
+CUSTOMERS    UQ_CUST_PHONE	  U
+RENTALS      CK_RENT_STATUS	  C Status IN ('ACTIVE','RETURNED','CANCELLED')
+RENTALS      CK_RENT_COST	  C Cost > 0
+RENTALS      CK_RENT_DATES	  C ReturnDate > RentalDate
+RENTALS      NN_RENT_STATUS	  C "STATUS" IS NOT NULL
+RENTALS      NN_RENT_COST	  C "COST" IS NOT NULL
+RENTALS      NN_RENT_XDATE	  C "RETURNDATE" IS NOT NULL
+RENTALS      NN_RENT_RDATE	  C "RENTALDATE" IS NOT NULL
+RENTALS      NN_RENT_CUST	  C "CUSTOMERID" IS NOT NULL
+RENTALS      NN_RENT_CAR	  C "CARID" IS NOT NULL
+RENTALS      PK_RENTALS 	  P
+RENTALS      FK_RENT_CUST	  R
+RENTALS      FK_RENT_CAR	  R
+RENTALS_LOG  SYS_C009080	  C "ACTIONTIME" IS NOT NULL
+RENTALS_LOG  CK_LOG_ACTION	  C ActionType IN ('INSERT','UPDATE')
+RENTALS_LOG  NN_LOG_RENTAL	  C "RENTALID" IS NOT NULL
+RENTALS_LOG  NN_LOG_ACTION	  C "ACTIONTYPE" IS NOT NULL
+RENTALS_LOG  PK_RENTALS_LOG	  P
+
+26 rows selected.
+

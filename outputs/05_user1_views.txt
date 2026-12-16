@@ -1,0 +1,12 @@
+
+View created.
+
+
+View created.
+
+
+VIEW_NAME
+----------------------
+V_RENTALS_DETAILS
+V_RENTALS_SUMMARY
+

@@ -1,0 +1,40 @@
+
+User created.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+User altered.
+
+System privileges granted to USER1 / USER2
+
+GRANTEE    PRIVILEGE			ADM
+---------- ---------------------------- ---
+USER1	   CREATE PROCEDURE		NO
+USER1	   CREATE SEQUENCE		NO
+USER1	   CREATE SESSION		YES
+USER1	   CREATE TABLE 		NO
+USER1	   CREATE TRIGGER		NO
+USER1	   CREATE VIEW			NO
+
+6 rows selected.
+

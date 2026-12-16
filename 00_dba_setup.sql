@@ -2,20 +2,14 @@
 -- File 00 - DBA setup (part a)
 -- Run as SYS or SYSTEM, connected to the PDB, not CDB$ROOT:
 -- sqlplus sys/<pwd>@localhost:1521/FREEPDB1 as sysdba
--- If you must work in CDB$ROOT, prefix every user / role name
--- with C##  (C##MANAGER_USER, C##MANAGER_ROLE, C##USER1, ...).
+-- If you must work in CDB$ROOT, prefix every user / role name with C##.
+-- Rebuilding? Run reset_all.sql first.
 
 SET SERVEROUTPUT ON
 SET LINESIZE 200
 SET PAGESIZE 100
 
 SHOW CON_NAME
-
--- Clean-up. On a fresh database these raise ORA-01918 / ORA-01919; ignore them.
-DROP USER USER2 CASCADE;
-DROP USER USER1 CASCADE;
-DROP USER MANAGER_USER CASCADE;
-DROP ROLE MANAGER_ROLE;
 
 CREATE ROLE MANAGER_ROLE;
 

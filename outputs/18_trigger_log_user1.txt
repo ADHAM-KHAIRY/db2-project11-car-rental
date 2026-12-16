@@ -1,0 +1,31 @@
+RENTALS_LOG : every INSERT and UPDATE on RENTALS
+
+     LOGID   RENTALID ACTIONTYPE ACTIONTIME
+---------- ---------- ---------- --------------------------------
+	 1	    1 INSERT	 16-DEC-26 07.08.45.442318 PM
+	 2	    2 INSERT	 16-DEC-26 07.08.45.443920 PM
+	 3	    3 INSERT	 16-DEC-26 07.08.45.444733 PM
+	 4	    4 INSERT	 16-DEC-26 07.08.45.445405 PM
+	 5	    5 INSERT	 16-DEC-26 07.08.45.446062 PM
+	 6	    6 INSERT	 16-DEC-26 07.08.45.446713 PM
+	 7	    7 INSERT	 16-DEC-26 07.08.48.535086 PM
+	 8	    8 INSERT	 16-DEC-26 07.08.48.538291 PM
+	 9	    9 INSERT	 16-DEC-26 07.08.52.669661 PM
+	10	    3 UPDATE	 16-DEC-26 07.08.52.671523 PM
+
+10 rows selected.
+
+the two rows written by file 17 (the newest ones)
+
+     LOGID   RENTALID ACTIONTYPE ACTIONTIME
+---------- ---------- ---------- --------------------------------
+	10	    3 UPDATE	 16-DEC-26 07.08.52.671523 PM
+	 9	    9 INSERT	 16-DEC-26 07.08.52.669661 PM
+
+count per action type
+
+ACTIONTYPE ROWS_LOGGED
+---------- -----------
+INSERT		     9
+UPDATE		     1
+

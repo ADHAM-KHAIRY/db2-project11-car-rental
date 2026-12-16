@@ -1,0 +1,24 @@
+SELECT * FROM V_RENTALS_DETAILS
+
+  RENTALID CUSTOMER_NAME    CAR_MODEL	       CAR_CATEGORY RENTALDAT RETURNDAT RENTAL_DAYS	    COST STATUS
+---------- ---------------- ------------------ ------------ --------- --------- ----------- ------------ ----------
+	 1 Ahmed Hassan     Toyota Corolla     ECONOMY	    01-NOV-26 05-NOV-26 	  4	 1200.00 RETURNED
+	 2 Mona Saleh	    Hyundai Elantra    SEDAN	    03-NOV-26 06-NOV-26 	  3	 1200.00 RETURNED
+	 3 Karim Fouad	    Kia Sportage       SUV	    10-NOV-26 15-NOV-26 	  5	 3000.00 ACTIVE
+	 4 Sara Adel	    Mercedes C200      LUXURY	    12-NOV-26 14-NOV-26 	  2	 3000.00 CANCELLED
+	 5 Omar Khaled	    Jeep Wrangler      SUV	    20-NOV-26 25-NOV-26 	  5	 4250.00 ACTIVE
+	 6 Nourhan Tarek    Toyota Corolla     ECONOMY	    01-DEC-26 03-DEC-26 	  2	  600.00 RETURNED
+	 7 Ahmed Hassan     Nissan Sunny       ECONOMY	    20-DEC-26 24-DEC-26 	  4	 1000.00 ACTIVE
+	 8 Mona Saleh	    Mercedes C200      LUXURY	    12-NOV-26 14-NOV-26 	  2	 3000.00 ACTIVE
+
+8 rows selected.
+
+SELECT * FROM V_RENTALS_SUMMARY
+
+CAR_CATEGORY RENTALS_COUNT   TOTAL_COST
+------------ ------------- ------------
+ECONOMY 		 3	2800.00
+LUXURY			 1	3000.00
+SEDAN			 1	1200.00
+SUV			 2	7250.00
+

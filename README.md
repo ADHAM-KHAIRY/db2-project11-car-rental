@@ -71,8 +71,9 @@ SELECT on SYS.V_$SESSION.
 | 17_trigger_demo_user2.sql | USER2 | k |
 | 18_trigger_log_user1.sql | USER1 | k |
 
-Files 00 and 02 begin with DROP statements so they can be re-run. On a fresh database
-those drops raise ORA-01918, ORA-00942 or ORA-02289; ignore them.
+To rebuild from scratch, run `reset_all.sql` as SYS first. It drops the three users and
+the role, which cascades to every object they own. On a database that has never run the
+project it reports ORA-01918 / ORA-01919; that is the only noise in the whole run.
 
 Files 15 and 16 are not meant to be run as one script. They are step by step demos for
 2 or 3 separate SQL*Plus windows, and each block says which window runs it.

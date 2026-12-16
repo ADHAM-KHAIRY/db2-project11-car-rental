@@ -1,0 +1,46 @@
+1) SUCCESS : free car
+Rental 7 created: 4 day(s) x 250 = 1000
+OK - rental inserted and committed.
+
+PL/SQL procedure successfully completed.
+
+2) SUCCESS : CANCELLED rental never blocks
+Rental 8 created: 2 day(s) x 1500 = 3000
+OK - cancelled rental did not block the car.
+
+PL/SQL procedure successfully completed.
+
+3) FAIL -20003 : ReturnDate <= RentalDate
+Expected failure -> ORA-20003: Return date must be later than the rental date.
+
+PL/SQL procedure successfully completed.
+
+4) FAIL -20001 : overlapping rental
+Expected failure -> ORA-20001: Car 3 is already rented during the requested period.
+
+PL/SQL procedure successfully completed.
+
+5) FAIL -20002 : car / customer missing
+Expected failure -> ORA-20002: Car 999 does not exist.
+
+PL/SQL procedure successfully completed.
+
+Expected failure -> ORA-20002: Customer 999 does not exist.
+
+PL/SQL procedure successfully completed.
+
+RENTALS after the tests
+
+  RENTALID	CARID CUSTOMERID RENTALDAT RETURNDAT	   COST STATUS
+---------- ---------- ---------- --------- --------- ---------- ----------
+	 1	    1	       1 01-NOV-26 05-NOV-26	   1200 RETURNED
+	 2	    2	       2 03-NOV-26 06-NOV-26	   1200 RETURNED
+	 3	    3	       3 10-NOV-26 15-NOV-26	   3000 ACTIVE
+	 4	    5	       4 12-NOV-26 14-NOV-26	   3000 CANCELLED
+	 5	    4	       5 20-NOV-26 25-NOV-26	   4250 ACTIVE
+	 6	    1	       6 01-DEC-26 03-DEC-26	    600 RETURNED
+	 7	    6	       1 20-DEC-26 24-DEC-26	   1000 ACTIVE
+	 8	    5	       2 12-NOV-26 14-NOV-26	   3000 ACTIVE
+
+8 rows selected.
+

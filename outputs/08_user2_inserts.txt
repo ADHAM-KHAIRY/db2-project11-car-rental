@@ -1,0 +1,63 @@
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+  RENTALID	CARID CUSTOMERID RENTALDAT RETURNDAT	   COST STATUS
+---------- ---------- ---------- --------- --------- ---------- ----------
+	 1	    1	       1 01-NOV-26 05-NOV-26	   1200 RETURNED
+	 2	    2	       2 03-NOV-26 06-NOV-26	   1200 RETURNED
+	 3	    3	       3 10-NOV-26 15-NOV-26	   3000 ACTIVE
+	 4	    5	       4 12-NOV-26 14-NOV-26	   3000 CANCELLED
+	 5	    4	       5 20-NOV-26 25-NOV-26	   4250 ACTIVE
+	 6	    1	       6 01-DEC-26 03-DEC-26	    600 RETURNED
+
+6 rows selected.
+
+USER_TAB_PRIVS_RECD (what USER2 received)
+
+OWNER	   TABLE_NAME		GRANTOR    PRIVILEGE	GRA
+---------- -------------------- ---------- ------------ ---
+USER1	   CARS 		USER1	   SELECT	YES
+USER1	   CARS 		USER1	   UPDATE	NO
+USER1	   CREATE_RENTAL	USER1	   EXECUTE	NO
+USER1	   CUSTOMERS		USER1	   SELECT	NO
+USER1	   RENTALS		USER1	   INSERT	NO
+USER1	   RENTALS		USER1	   SELECT	NO
+USER1	   RENTALS		USER1	   UPDATE	NO
+USER1	   SEQ_RENTAL		USER1	   SELECT	NO
+USER1	   V_RENTALS_DETAILS	USER1	   SELECT	NO
+USER1	   V_RENTALS_SUMMARY	USER1	   SELECT	NO
+
+10 rows selected.
+
+GRANT OPTION demo: USER2 passes SELECT on CARS on
+
+Grant succeeded.
+
+The re-granted privilege (grants whose GRANTOR is USER2)
+
+GRANTEE        TABLE_SCHEMA TABLE_NAME	   PRIVILEGE	GRA
+-------------- ------------ -------------- ------------ ---
+MANAGER_USER   USER1	    CARS	   SELECT	NO
+PUBLIC	       USER2	    USER2	   INHERIT PRIV NO
+					   ILEGES
+
+

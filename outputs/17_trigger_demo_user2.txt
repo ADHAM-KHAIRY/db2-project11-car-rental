@@ -1,0 +1,24 @@
+
+1 row created.
+
+
+1 row updated.
+
+
+Commit complete.
+
+
+  RENTALID	CARID CUSTOMERID       COST STATUS
+---------- ---------- ---------- ---------- ----------
+	 1	    1	       1       1200 RETURNED
+	 2	    2	       2       1200 RETURNED
+	 3	    3	       3       3000 RETURNED
+	 4	    5	       4       3000 CANCELLED
+	 5	    4	       5       4250 ACTIVE
+	 6	    1	       6	600 RETURNED
+	 7	    6	       1       1000 ACTIVE
+	 8	    5	       2       3000 ACTIVE
+	 9	    2	       3       1200 ACTIVE
+
+9 rows selected.
+

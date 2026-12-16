@@ -1,0 +1,32 @@
+
+User altered.
+
+
+User altered.
+
+
+User altered.
+
+
+User altered.
+
+USER2 after the change (DBA_USERS)
+
+USERNAME     ACCOUNT_STATUS   DEFAULT_TABLESPA
+------------ ---------------- ----------------
+USER2	     OPEN	      USERS
+
+Quota of USER2 (DBA_TS_QUOTAS)
+
+USERNAME     TABLESPACE_NAME		     MAX_BYTES
+------------ ------------------------------ ----------
+USER2	     USERS			      10485760
+
+Current session (V$SESSION filtered by SYS_CONTEXT)
+
+USERNAME	      SID    SERIAL# PROGRAM
+-------------- ---------- ---------- ------------------------
+MANAGER_USER	      206      52577 sqlplus@adham (TNS V1-V3
+				     )
+
+

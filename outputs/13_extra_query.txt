@@ -1,0 +1,8 @@
+
+CAR_CATEGORY CARS_OWNED RENTALS_COUNT TOTAL_DAYS TOTAL_REVENUE	   AVG_COST
+------------ ---------- ------------- ---------- ------------- ------------
+SUV		      2 	    2	      10       7250.00	    3625.00
+LUXURY		      1 	    1	       2       3000.00	    3000.00
+ECONOMY 	      2 	    3	      10       2800.00	     933.33
+SEDAN		      1 	    1	       3       1200.00	    1200.00
+

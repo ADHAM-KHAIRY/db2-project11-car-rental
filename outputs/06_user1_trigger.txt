@@ -1,0 +1,16 @@
+
+Trigger created.
+
+No errors.
+
+TRIGGER_NAME	     TRIGGER_TYPE
+-------------------- ----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+STATUS
+--------
+TRG_RENTALS_LOG      AFTER EACH ROW
+INSERT OR UPDATE
+ENABLED
+
+
